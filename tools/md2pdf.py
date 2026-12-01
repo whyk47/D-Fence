@@ -3,7 +3,7 @@
 D-Fence — Markdown to PDF, for the lab reports that must be submitted as PDF
 (Lab 1 §3.5, Lab 2 §3.6, Lab 3 §3.3.5, Lab 4 §3.3.4).
 
-    python tools/md2pdf.py lab2/AI-TECH-STACK.md [output.pdf]
+    python tools/md2pdf.py docs/coursework/lab2/AI-TECH-STACK.md [output.pdf]
 
 Renders the Markdown to a self-contained HTML file, then prints it with headless
 Chrome. Chrome is used rather than a Python PDF library because it lays out

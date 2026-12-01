@@ -1,7 +1,7 @@
 /**
  * D-Fence — Lab 4 §6.5: observation ingestion, requirement group 1.5.
  *
- * Cases B1–B8, designed in `lab4/TEST-PLAN.md` before the code existed and executed here.
+ * Cases B1–B8, designed in `docs/coursework/lab4/TEST-PLAN.md` before the code existed and executed here.
  *
  * **B2 and B3 are boundary cases in the §2.2 sense.** 500 metres and 90 days are stated in the
  * requirements, so an implementation using `>` where it should use `>=` fails exactly here and

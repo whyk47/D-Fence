@@ -9,7 +9,7 @@
  * Both were chosen at design time, not found afterwards: the work-order machine is table-driven
  * rather than a GoF State hierarchy precisely so that 8.3.2 lives in one method with a bounded
  * branch structure. The path enumeration and the cyclomatic complexity working are in
- * lab4/TEST-PLAN.md §3; path ids below match that table.
+ * docs/coursework/lab4/TEST-PLAN.md §3; path ids below match that table.
  */
 import { describe, expect, it } from 'vitest';
 import { PriorityTier, Role, WorkOrderStatus } from '../src/entity/enums';

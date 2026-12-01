@@ -1,11 +1,14 @@
 # Tests and automatic deployment
 
+> **Status:** the Azure deployment that this document describes has been deprovisioned. There is no live
+> site. The URLs and runtime steps below are kept as a record of how the project was deployed.
+
 Every push and pull request runs locked dependency installation, type checking, a production build,
 tests, runtime packaging and an isolated package smoke check. A passing push to `main` then deploys
 the same checked ZIP to [D-Fence](https://dfence-sc2006.azurewebsites.net). Other branches and pull
 requests do not deploy. A manual Actions run deploys only when run against `main`.
 
-The workflow is [deploy.yml](.github/workflows/deploy.yml). Production deployments run one at a
+The workflow is [deploy.yml](../../.github/workflows/deploy.yml). Production deployments run one at a
 time. An active deployment is not cancelled by another push.
 
 ## Credentials

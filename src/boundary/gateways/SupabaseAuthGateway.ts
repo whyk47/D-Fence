@@ -2,7 +2,7 @@
  * D-Fence — Supabase Auth adapter.
  * Stereotype: <<boundary>>. Traces: 2.1.1–2.1.12, 10.3.1, 10.3.4.
  *
- * Chosen 2026-09-03 over hand-rolled credentials — see lab3/DESIGN-MODEL.md §3.3 for the reasoning
+ * Chosen 2026-09-03 over hand-rolled credentials — see docs/coursework/lab3/DESIGN-MODEL.md §3.3 for the reasoning
  * and the cost either way. The service key is read from the environment and never from the
  * repository (10.3.4).
  *

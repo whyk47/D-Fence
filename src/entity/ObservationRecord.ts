@@ -1,7 +1,7 @@
 /**
  * D-Fence — ObservationRecord (entity).
  * Stereotype: <<entity>>. Traces: 1.5.3, 1.5.9, 1.5.11, 4.1.24.
- * Data dictionary: `lab3/DATA-DICTIONARY-DELTA.md` §3.
+ * Data dictionary: `docs/coursework/lab3/DATA-DICTIONARY-DELTA.md` §3.
  *
  * One admitted iNaturalist observation, bound to a locality.
  *

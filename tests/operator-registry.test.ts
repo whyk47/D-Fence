@@ -1,7 +1,7 @@
 /**
  * D-Fence — Lab 4 §6.6: the vector control operator registry, requirement group 1.6.
  *
- * Cases G1–G6, designed in `lab4/TEST-PLAN.md` before the code existed and executed here.
+ * Cases G1–G6, designed in `docs/coursework/lab4/TEST-PLAN.md` before the code existed and executed here.
  *
  * The registry is static reference data presented beside live feeds, and G6 is in this file for
  * that reason alone: 1.6.7 is a display obligation, it is testable, so it is tested.

@@ -4,7 +4,7 @@
  *
  * **Why this file exists.** 11.3.2 says the system shall permit no transition that is not defined
  * in the dialog map. That is a claim about a PlantUML diagram and a TypeScript router agreeing with
- * each other, and `lab4/TEST-PLAN.md` §5 named it the row to protect: left to eyeballing it will be
+ * each other, and `docs/coursework/lab4/TEST-PLAN.md` §5 named it the row to protect: left to eyeballing it will be
  * false within a fortnight, because the diagram and the code are edited by different people on
  * different days.
  *

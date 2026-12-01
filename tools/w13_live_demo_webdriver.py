@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D-Fence Week 13 Live Demo Webdriver Test Suite.
 
-Traces: presentation-w13/D-Fence-W13-v2.pptx (Slides 1-18).
+Traces: docs/coursework/presentation-w13/D-Fence-W13-v2.pptx (Slides 1-18).
 Executes the full 6-stage operational loop across all three user roles:
   Stage 1 (Report): Resident (Nur Aisyah) submits photo report, Gemini vision model detection, duplicate refusal.
   Stage 2 (Rank): Operations Manager (Rachel Lim) inspects ranked clusters, severity x urgency scoring breakdown.

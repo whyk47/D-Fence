@@ -4,7 +4,7 @@
  *
  * A matrix rather than per-object access control lists, because §2.3 states its rules per role
  * and no requirement gives one object a different rule from its neighbours. See
- * lab3/DESIGN-MODEL.md §3.2 for the full argument.
+ * docs/coursework/lab3/DESIGN-MODEL.md §3.2 for the full argument.
  */
 import { Role } from '../entity/enums';
 

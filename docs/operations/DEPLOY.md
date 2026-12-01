@@ -1,5 +1,8 @@
 # Deploying D-Fence to Azure App Service
 
+> **Status:** the Azure deployment that this document describes has been deprovisioned. There is no live
+> site. The URLs and runtime steps below are kept as a record of how the project was deployed.
+
 Everything in this document that can be automated has been. What is left is the part that needs an
 account only Yen Kit can create and a card-free student verification only he can pass.
 

@@ -9,7 +9,7 @@
 import { Role } from '../../../src/entity/enums';
 
 export interface RouteDefinition {
-  /** Must match a state alias in `lab3/dialog-map-design.puml`. */
+  /** Must match a state alias in `docs/coursework/lab3/dialog-map-design.puml`. */
   screenId: string;
   /** 11.3.8 — the distinct URL. `:param` segments match one path segment. */
   path: string;

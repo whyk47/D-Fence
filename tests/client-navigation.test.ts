@@ -1,7 +1,7 @@
 /**
  * D-Fence — Lab 4 §3.2: the dialog map, the router and the field rules (§11).
  *
- * **This is the suite `lab4/TEST-PLAN.md` §5 said to protect.** 11.3.2 claims no transition exists
+ * **This is the suite `docs/coursework/lab4/TEST-PLAN.md` §5 said to protect.** 11.3.2 claims no transition exists
  * that is not on the dialog map. That claim is about a PlantUML file and a TypeScript route table
  * agreeing with each other, edited by different people on different days, and the plan's own note
  * said it would be false within a fortnight if left to eyeballing. So it is checked mechanically.
@@ -32,7 +32,7 @@ import {
 } from '../client/src/components/FieldValidation';
 import { Role } from '../src/entity/enums';
 
-const MAP = parseDialogMap(readFileSync('lab3/dialog-map-design.puml', 'utf8'));
+const MAP = parseDialogMap(readFileSync('docs/coursework/lab3/dialog-map-design.puml', 'utf8'));
 
 describe('The dialog map is the source of truth — §11.3', () => {
   it('D1 — the map parses into states and transitions', () => {

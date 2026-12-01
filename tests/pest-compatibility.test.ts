@@ -6,7 +6,7 @@
  *
  * This is the first test written for the cross-pest generalisation, before any other line of it, and
  * it is the one whose failure means the widening must be backed out rather than fixed. Design:
- * lab4/TEST-PLAN.md §6.1, cases C1–C5.
+ * docs/coursework/lab4/TEST-PLAN.md §6.1, cases C1–C5.
  *
  * **Why the expected values are literals.** They were produced by `tests/fixtures/generate-v08-goldens.ts`
  * running against the v0.8 `PriorityScoringEngine` *before* the split, and pasted here. A golden that

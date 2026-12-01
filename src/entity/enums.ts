@@ -2,8 +2,8 @@
  * D-Fence — the entity model's enumerations: the 13 from the data dictionary, the four added by the
  * v0.9 cross-pest generalisation, plus SourceKind and DeliveryOutcome, which are design-level and
  * marked as such below.
- * Stereotype: <<entity>>. Traces: lab1/submission/DATA-DICTIONARY.md §5,
- * lab3/DATA-DICTIONARY-DELTA.md §2.
+ * Stereotype: <<entity>>. Traces: docs/coursework/lab1/submission/DATA-DICTIONARY.md §5,
+ * docs/coursework/lab3/DATA-DICTIONARY-DELTA.md §2.
  */
 
 // One file, because these are a single reference: the data dictionary lists all closed

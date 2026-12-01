@@ -1,6 +1,6 @@
 /**
  * D-Fence — Sign In screen (REQUIREMENTS.md 11.2.3).
- * Stereotype: <<boundary>>. State in lab3/dialog-map-design.puml.
+ * Stereotype: <<boundary>>. State in docs/coursework/lab3/dialog-map-design.puml.
  * Traces: 11.2.3, 11.1.10, 2.1.6–2.1.10, 2.3.7, 10.5.3.
  *
  * The one screen with no return path on the dialog map, and the entry point of every journey.

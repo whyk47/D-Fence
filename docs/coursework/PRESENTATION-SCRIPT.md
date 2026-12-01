@@ -301,11 +301,11 @@ flowchart TD
 | Lifecycle guards | `src/control/WorkOrderTransitionTable.ts`, `src/control/WorkOrderLifecycleController.ts` |
 | Report triage and lifecycle | `src/control/ReportTriagePolicy.ts`, `src/control/ReportLifecycleController.ts` |
 | Priority calculation | `src/control/scoring/PestPriorityCalculator.ts`, `src/control/scoring/UrgencyCalculator.ts` |
-| Routing algorithm and constraints | `docs/ROUTING-ALGORITHM-STE100.md`, `src/control/RouteOptimizationService.ts` |
+| Routing algorithm and constraints | `docs/design/ROUTING-ALGORITHM-STE100.md`, `src/control/RouteOptimizationService.ts` |
 | Planning and persisted assignments | `src/control/DispatchPlanService.ts`, `src/control/DispatchAssignmentService.ts`, `src/persistence/DispatchAssignmentUnit.ts` |
 | Pattern evidence and limitations | `DESIGN-PATTERNS.md` |
 | Actual CI gates and deployment | `.github/workflows/deploy.yml` |
 | Separate browser check configuration | `playwright.config.ts`, `tests-ui/ui-sweep.pw.ts` |
-| Recent dispatch demonstration contracts | `docs/demo-dispatch-flows.md` |
+| Recent dispatch demonstration contracts | `docs/operations/demo-dispatch-flows.md` |
 
 When older demo or CI prose conflicts with the current source, use the current source. In particular, older material describes SQL integration tests as entirely skipped in CI; the current workflow has a separate disposable-database job that runs them.

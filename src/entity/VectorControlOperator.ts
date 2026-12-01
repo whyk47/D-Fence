@@ -1,7 +1,7 @@
 /**
  * D-Fence — VectorControlOperator (entity).
  * Stereotype: <<entity>>. Traces: 1.6.2, 1.6.4, 1.6.7, 1.6.8, 4.1.25.
- * Data dictionary: `lab3/DATA-DICTIONARY-DELTA.md` §3.
+ * Data dictionary: `docs/coursework/lab3/DATA-DICTIONARY-DELTA.md` §3.
  *
  * One row of NEA's Registered Vector Control Operator dataset, after geocoding.
  *

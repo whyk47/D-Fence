@@ -4,7 +4,7 @@
  *
  * This is requirement 8.3.2 expressed directly: "only the state transitions defined in the
  * work-order state table" — so the table is the table, not eight State subclasses that are
- * collectively equivalent to it. See lab3/DESIGN-MODEL.md §4 for why the GoF State pattern was
+ * collectively equivalent to it. See docs/coursework/lab3/DESIGN-MODEL.md §4 for why the GoF State pattern was
  * considered and rejected.
  *
  * Every rule carries the requirement number that permits it. That is the requirement → design →

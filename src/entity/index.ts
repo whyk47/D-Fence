@@ -1,6 +1,6 @@
 /**
  * D-Fence — entity layer barrel
- * Stereotype: <<entity>>. Traces: lab1/submission/DATA-DICTIONARY.md
+ * Stereotype: <<entity>>. Traces: docs/coursework/lab1/submission/DATA-DICTIONARY.md
  */
 
 export * from './enums';

@@ -15,7 +15,7 @@
  * **What makes this different from the unit suite.** The 530 tests in `tests/` exercise classes in
  * isolation with stores in memory; every one of them can pass while the system as assembled does
  * nothing, because nothing there proves the parts were wired together. This drives the real server
- * over real HTTP, as three real accounts, through the three journeys `lab4/DEMO-SCRIPT.md` says the
+ * over real HTTP, as three real accounts, through the three journeys `docs/coursework/lab4/DEMO-SCRIPT.md` says the
  * demonstration consists of — and it fails loudly if a beat cannot be performed.
  *
  * It is written to be run **before a rehearsal**, so that "beat B4 does not work" is discovered in

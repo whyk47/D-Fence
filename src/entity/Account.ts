@@ -24,7 +24,7 @@ export class Account {
   /**
    * The provider's identity for this user. Supabase Auth owns the credential and the password hash
    * (2.1.7, 10.3.1); this row is the profile the rest of the system joins against. Decided
-   * 2026-09-03 — see lab3/DESIGN-MODEL.md §3.3.
+   * 2026-09-03 — see docs/coursework/lab3/DESIGN-MODEL.md §3.3.
    */
   authUserId!: string;
   emailVerified!: boolean;

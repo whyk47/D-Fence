@@ -1,7 +1,7 @@
 /**
  * D-Fence — the cross-pest generalisation, everything except 4.2.5.
  *
- * Design: lab4/TEST-PLAN.md §6.2 to §6.4. Case ids here match those tables — O for the critical
+ * Design: docs/coursework/lab4/TEST-PLAN.md §6.2 to §6.4. Case ids here match those tables — O for the critical
  * override (§4.4), T for the evidence tiers (§4.3), F for referral (§8.6). 4.2.5 itself lives in
  * `tests/pest-compatibility.test.ts`, which is written first and read first.
  */

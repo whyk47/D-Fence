@@ -1,5 +1,5 @@
 /**
- * D-Fence — the Gravitrap feed. Design: lab4/TEST-PLAN.md §6.16.
+ * D-Fence — the Gravitrap feed. Design: docs/coursework/lab4/TEST-PLAN.md §6.16.
  *
  * Step 9 of PEST-PRIORITY-MODEL.md §8 was refused for three reasons, all of them about *scoring*
  * the feed: an eighth tier A driver contradicts 4.2.5 as written, has no requirement behind it,

@@ -5,7 +5,7 @@
  * module's "data processing" criterion is judged on — and because 4.1.8 states its thresholds
  * precisely enough to test at the boundary rather than around it.
  *
- * Design is documented in lab4/TEST-PLAN.md §2. Case ids here match the ids in that table.
+ * Design is documented in docs/coursework/lab4/TEST-PLAN.md §2. Case ids here match the ids in that table.
  */
 import { describe, expect, it } from 'vitest';
 import { TierThresholds } from '../src/entity/valueTypes';

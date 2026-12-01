@@ -3,7 +3,7 @@
  * Stereotype: <<control>>. Traces: 4.1.1–4.1.21, 4.2.4, 4.2.5, 7.2.x, 10.1.3, 10.6.2.
  *
  * **What this class is, after v0.9.** The computation moved out: urgency is `UrgencyCalculator` and
- * severity is `PestPriorityCalculator`, per `lab3/class-diagram-design-control.puml`. What is left
+ * severity is `PestPriorityCalculator`, per `docs/coursework/lab3/class-diagram-design-control.puml`. What is left
  * here is the *mosquito* cycle — turning clusters into scored subjects, assembling their driver
  * inputs, ranking and persisting. It is the tier A caller of the general scorer, not a scorer.
  *

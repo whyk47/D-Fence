@@ -1,6 +1,6 @@
 /**
  * D-Fence — the four presentation primitives every detail screen was missing.
- * Traces: 11.4.x, 11.7.x, 5.3.4, 8.3.6, 10.3.5. Design: lab4/TEST-PLAN.md §6.17.
+ * Traces: 11.4.x, 11.7.x, 5.3.4, 8.3.6, 10.3.5. Design: docs/coursework/lab4/TEST-PLAN.md §6.17.
  *
  * **What this file is a response to.** A pass over photographs of all twenty-eight screens found
  * the same shape on nearly every one of them: a column of `<p data-part="…">` elements, one fact

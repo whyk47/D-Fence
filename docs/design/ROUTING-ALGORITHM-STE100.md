@@ -243,15 +243,15 @@ The example explains the decision; it is not a measured live route.
 
 | Subject | Source |
 |---|---|
-| Task sources, exact locations and staff groups | [DispatchRouteInputs.ts](../src/control/DispatchRouteInputs.ts) |
-| Nearby report grouping | [ReportSpatialClustering.ts](../src/control/ReportSpatialClustering.ts) |
-| Capability rules | [StaffRoutingPolicy.ts](../src/control/StaffRoutingPolicy.ts) |
-| Task order, insertion, resource checks and local search | [RouteOptimizationService.ts](../src/control/RouteOptimizationService.ts) |
-| One-to-seven-day plans, saved results and retry limits | [DispatchPlanService.ts](../src/control/DispatchPlanService.ts) |
-| Driving and walking evidence | [OneMapRoadRoutingStrategy.ts](../src/control/routing/OneMapRoadRoutingStrategy.ts) |
-| Final access checks | [IRouteStrategy.ts](../src/control/routing/IRouteStrategy.ts) |
-| Vehicle load estimates | [LogisticsPolicy.ts](../src/control/LogisticsPolicy.ts) |
-| Application route strategy | [RouteStrategyFactory.ts](../src/control/routing/RouteStrategyFactory.ts) |
+| Task sources, exact locations and staff groups | [DispatchRouteInputs.ts](../../src/control/DispatchRouteInputs.ts) |
+| Nearby report grouping | [ReportSpatialClustering.ts](../../src/control/ReportSpatialClustering.ts) |
+| Capability rules | [StaffRoutingPolicy.ts](../../src/control/StaffRoutingPolicy.ts) |
+| Task order, insertion, resource checks and local search | [RouteOptimizationService.ts](../../src/control/RouteOptimizationService.ts) |
+| One-to-seven-day plans, saved results and retry limits | [DispatchPlanService.ts](../../src/control/DispatchPlanService.ts) |
+| Driving and walking evidence | [OneMapRoadRoutingStrategy.ts](../../src/control/routing/OneMapRoadRoutingStrategy.ts) |
+| Final access checks | [IRouteStrategy.ts](../../src/control/routing/IRouteStrategy.ts) |
+| Vehicle load estimates | [LogisticsPolicy.ts](../../src/control/LogisticsPolicy.ts) |
+| Application route strategy | [RouteStrategyFactory.ts](../../src/control/routing/RouteStrategyFactory.ts) |
 
 This description records the current implementation.
 It does not propose a new algorithm or change the application.

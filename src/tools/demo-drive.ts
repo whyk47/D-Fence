@@ -1,6 +1,6 @@
 /**
  * D-Fence — drive the demonstration through a real browser.
- * Traces: lab4/DEMO-SCRIPT.md §3–§5, and every requirement those beats cite.
+ * Traces: docs/coursework/lab4/DEMO-SCRIPT.md §3–§5, and every requirement those beats cite.
  *
  *     npm run demo:drive                                    # against localhost:3000
  *     npm run demo:drive -- --base https://…                # against the deployment
