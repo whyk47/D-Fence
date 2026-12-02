@@ -24,6 +24,7 @@ The screenshots come from the course presentation material.
 
 - [The problem](#the-problem)
 - [Key features](#key-features)
+- [How it works](#how-it-works)
 - [Architecture](#architecture)
 - [Tech stack](#tech-stack)
 - [Quickstart](#quickstart)
@@ -80,6 +81,52 @@ The route planner uses **priority-first greedy insertion with bounded local sear
 capability, vehicle load, road and walking access, and a four-hour route limit. It does not prove that
 a plan is the shortest one, and it can leave a task unassigned.
 [Read how the planner works](docs/design/ROUTING-ALGORITHM-STE100.md).
+
+## How it works
+
+D-Fence follows one report from a resident to a verified field outcome:
+observe, prioritise, plan, execute, verify. Evidence and accountability connect every stage.
+
+| Role | Does |
+| --- | --- |
+| Resident | Reports and follows a site: local map, saved places, photographs, alerts. |
+| Operations manager | Reviews evidence, reads priorities, manages staff and vehicles, dispatches and verifies. |
+| Cleaning crew | Takes assigned jobs and records progress, completion photographs and notes. |
+
+The server checks each role's permissions, in addition to the route guards in the browser.
+
+**Data flow.** Two kinds of evidence feed one operational loop.
+
+- *Public feeds:* gateway, ingestion, database, then scoring history.
+- *Resident reports:* form and photograph, validation, triage, then manager review or automatic
+  verification where policy permits. Photograph recognition helps with entry. It is not proof.
+- *Operations:* eligible task, plan, assignment, crew evidence, then verification. Later cycles use
+  the updated records. A completed job does not cause an instant fixed score drop.
+
+**Priority score.** `Priority = 100 × severity × urgency`. Urgency combines normalised drivers, such
+as case counts and rainfall, with weights and evidence tiers. The application shows each
+contribution and discloses missing inputs. A critical rule can raise the tier while the numeric score
+stays unchanged. Mosquito reports use the seven-driver dengue model.
+
+**Work order lifecycle.** A transition table defines the allowed moves, the actors and the evidence
+that each move needs. *Completed* means the crew submitted evidence. *Verified* means a manager
+accepted it.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Created
+    Created --> Assigned: manager assigns
+    Assigned --> Accepted: assigned crew
+    Accepted --> InProgress: assigned crew
+    InProgress --> Completed: photographs and notes
+    Completed --> Verified: manager reviews
+    Completed --> Rejected: manager rejects with a reason
+    Rejected --> InProgress: assigned crew resumes
+    Verified --> [*]
+```
+
+Verified and Cancelled are final states. A manager can also cancel an order before it is verified. This is a table-driven state machine, not a set of State
+classes. The code is in `src/control/WorkOrderTransitionTable.ts`.
 
 ## Architecture
 
