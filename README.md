@@ -7,16 +7,11 @@
 ![React 18](https://img.shields.io/badge/React-18-20232A?logo=react&logoColor=61DAFB)
 ![PostGIS](https://img.shields.io/badge/PostgreSQL-PostGIS-4169E1?logo=postgresql&logoColor=white)
 
-D-Fence is a team course project for SC2006 Software Engineering at NTU.
+![Operations map with crew dispatch routes across Singapore, each route in its own colour](docs/coursework/presentation-w13/assets/v2/manager-routes-map.png)
 
-> **No live demo.** The project ran on Azure App Service during the course. That deployment is now
-> deprovisioned. You can run the application locally.
-
-![Resident map showing pest risk areas in Singapore](docs/coursework/presentation-w13/assets/v2/resident-map.png)
-
-| Operations: dispatch planning | Operations: planned routes |
+| Resident: pest risk map | Operations: dispatch planning |
 | --- | --- |
-| ![Dispatch planning screen](docs/coursework/presentation-w13/assets/app-dispatch.png) | ![Map of planned crew routes](docs/coursework/presentation-w13/assets/v2/manager-routes-map.png) |
+| ![Resident map showing pest risk areas in Singapore](docs/coursework/presentation-w13/assets/v2/resident-map.png) | ![Dispatch planning screen](docs/coursework/presentation-w13/assets/app-dispatch.png) |
 
 The screenshots come from the course presentation material.
 
@@ -25,9 +20,10 @@ The screenshots come from the course presentation material.
 - [The problem](#the-problem)
 - [Key features](#key-features)
 - [How it works](#how-it-works)
+- [Scoring and route planning](#scoring-and-route-planning)
 - [Architecture](#architecture)
 - [Tech stack](#tech-stack)
-- [Quickstart](#quickstart)
+- [Run locally](#run-locally)
 - [Configuration](#configuration)
 - [Testing](#testing)
 - [Project structure](#project-structure)
@@ -106,7 +102,7 @@ The server checks each role's permissions, in addition to the route guards in th
 **Priority score.** `Priority = 100 × severity × urgency`. Urgency combines normalised drivers, such
 as case counts and rainfall, with weights and evidence tiers. The application shows each
 contribution and discloses missing inputs. A critical rule can raise the tier while the numeric score
-stays unchanged. Mosquito reports use the seven-driver dengue model.
+stays unchanged. Mosquito reports use the seven-driver dengue model. [Scoring and route planning](#scoring-and-route-planning) gives the full method.
 
 **Work order lifecycle.** A transition table defines the allowed moves, the actors and the evidence
 that each move needs. *Completed* means the crew submitted evidence. *Verified* means a manager
@@ -127,6 +123,103 @@ stateDiagram-v2
 
 Verified and Cancelled are final states. A manager can also cancel an order before it is verified. This is a table-driven state machine, not a set of State
 classes. The code is in `src/control/WorkOrderTransitionTable.ts`.
+
+## Scoring and route planning
+
+Two algorithms turn raw evidence into crew work. The scorer decides *what matters most*. The planner
+decides *who goes where, and in what order*. The code is in `src/control/`.
+
+### Priority scoring
+
+```text
+Priority = 100 x severity x urgency          (0 to 100, one decimal place)
+```
+
+1. **Pick the drivers.** Each pest has an evidence tier that sets which drivers count and their
+   weights. Weights in a tier sum to 1.0. They live in `config/`, not in code.
+
+   | Tier | Used for | Drivers and weights |
+   | --- | --- | --- |
+   | A | Mosquito (government dengue cluster feed) | case size 0.30, case growth 0.20, days since treatment 0.15, 72 h rainfall 0.12, verified open reports 0.10, 24 h rainfall 0.08, premises mix 0.05 |
+   | B | Pests with some external observation data | verified open reports 0.30, report velocity 0.20, external observation density 0.20, days since treatment 0.15, corroboration density 0.10, response capacity deficit 0.05 |
+   | C | Pests with reports only (for example rats, macaques) | verified open reports 0.35, report velocity 0.25, days since treatment 0.20, corroboration density 0.15, response capacity deficit 0.05 |
+
+2. **Normalise each driver to 0 to 1.** A fixed reference ceiling keeps a score comparable from one
+   day to the next. A ceiling taken from today's largest cluster would not.
+
+   | Driver | Method |
+   | --- | --- |
+   | Case size, case growth | Log scale, `log(1 + x) / log(1 + ceiling)`, ceilings 300 and 40. One large cluster does not flatten the rest. A shrinking cluster counts as zero growth. |
+   | Rainfall, report count | Linear up to a cap: 50 mm (24 h), 120 mm (72 h), 5 reports. |
+   | Days since treatment | Rises with time and saturates at 60 days. A never-treated site scores 1.0. |
+   | Premises mix | Used as given. |
+
+3. **Combine into urgency.** Urgency is the weighted mean of the available drivers. A missing or
+   stale input is left out and the remaining weights are rescaled to 1.0. It is never read as zero,
+   so a failed rainfall feed cannot make a wet area look dry. The score is flagged *degraded* and
+   names the missing drivers.
+4. **Apply severity.** Each pest profile has a multiplier, scaled so the most severe pest is 1.0
+   (mosquito 1.0, macaque 0.92). One queue then ranks all pests together.
+5. **Assign a tier.** High from 70.0, Medium from 40.0, Low below. A score exactly on a threshold
+   takes the higher tier.
+6. **Check the critical rules.** Rules in configuration, such as wildlife reported indoors or an
+   injury, apply to *verified* reports only. A match raises the tier to Critical and leaves the
+   number unchanged. A single snake report stays a low score and still reaches the top of the
+   queue, and the row shows which rule fired.
+7. **Rank.** Critical first, then score (high to low), then severity, then verified open reports,
+   then locality name. The last key makes the order total, so equal rows do not reshuffle between
+   refreshes.
+
+The application stores each driver's raw value, normalised value, weight and contribution, so any
+score can be explained later. The weights are a team proposal, not fitted values.
+
+### Route planning
+
+The planner assigns scored jobs to crews and orders each crew's stops. It is a greedy,
+priority-first insertion heuristic with a bounded improvement pass. It is not a global optimum,
+and the code says so.
+
+**Inputs.** Jobs with a priority tier, task type, required capability, crew size and effort
+estimate. Crew pools with a depot, capabilities, headcount, availability and an optional on-call
+lag. A vehicle fleet with seats, payload, cargo volume and cargo dimensions.
+
+**Constraints.**
+
+- Priority is a hard rule, not a travel penalty. A route never visits a lower tier before a
+  higher one.
+- A crew must have the capability and enough free staff, and stay within its stop limit.
+- Effort, travel and on-call lag together must fit a four-hour shift.
+- A vehicle from the same depot must seat the crew. The route's packing list must fit its payload,
+  volume and cargo dimensions.
+- Every route must be verified on the road network before the planner accepts it.
+
+**Steps.**
+
+1. **Order the jobs.** Sort by tier (Critical, High, Medium, Low). Within a tier, take the job with
+   the fewest capable crews first, then the smaller effort times crew size, then the higher score.
+2. **Generate candidates.** For one job, try every insertion position in every capable crew's
+   existing route, and also a new route for each capable pool. Reject any candidate that breaks a
+   constraint above.
+3. **Shortlist by estimated travel.** Rank candidates by the added straight-line travel time at
+   about 35 km/h, with a three-minute minimum per leg. This is a cheap filter only.
+4. **Verify by road.** Check the best few candidates with OneMap road routing. Compare the first
+   two that verify and fit. Keep the one with the smaller added road time. A route with no verified
+   road path is never accepted. Its job is marked road-unverified and retried later. Road legs are
+   cached because OneMap carries no live traffic.
+5. **Repeat.** After each assignment, restart from the highest pending tier. A shorter route can
+   free capacity for a job that failed earlier.
+6. **Improve.** Run a bounded local search. Reverse a stop sequence within one tier of a route. Swap
+   or relocate jobs between routes of the same tier. Accept a move only if both routes stay
+   feasible and total road time falls.
+7. **Build the output.** Each route gets its stop order, cumulative times, packing list, vehicle,
+   load percentages, share of the four-hour cap used, and a colour for the map.
+
+Effort and crew size use provisional planning defaults by task or pest, for example fogging at 45
+minutes with three staff, and wild boar at 75 minutes with four. They are not an operational
+staffing standard.
+
+**Code:** `PriorityScoringEngine.ts`, `scoring/`, `normalisation/` and `PriorityRanking.ts` for
+scoring. `RouteOptimizationService.ts`, `DispatchPlanService.ts` and `routing/` for planning.
 
 ## Architecture
 
@@ -186,7 +279,7 @@ for domain events. See [design patterns](docs/design/DESIGN-PATTERNS.md).
 | Testing | Vitest, Testing Library, jsdom, Playwright with axe-core |
 | Delivery | GitHub Actions |
 
-## Quickstart
+## Run locally
 
 You need Node.js 20 or later. CI uses Node.js 24.
 
